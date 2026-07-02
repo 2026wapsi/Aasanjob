@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Safar Jobs — Apni Agli Manzil Dhoondo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#161A34;
+    --navy-2:#1F2447;
+    --paper:#FBF9F4;
+    --marigold:#FFA630;
+    --marigold-dark:#E8890F;
+    --green:#0FA36B;
+    --green-light:#E4F7EE;
+    --ink:#161A34;
+    --ink-soft:#5B5F7A;
+    --line:#E4E1D6;
+    --white:#FFFFFF;
+    --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--marigold); color:var(--navy);}
+
+  /* ===== HEADER ===== */
+  header{
+    background:var(--navy);
+    color:var(--paper);
+    padding:20px 20px 28px;
+    position:sticky;
+    top:0;
+    z-index:50;
+    border-bottom:3px solid var(--marigold);
+  }
+  .header-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:18px;
+  }
+  .logo{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:22px;
+    letter-spacing:-0.5px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .logo-mark{
+    width:26px; height:26px;
+    background:var(--marigold);
+    border-radius:6px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-size:14px;
+    transform:rotate(-8deg);
+  }
+  .post-btn{
+    background:transparent;
+    border:1.5px solid rgba(251,249,244,0.35);
+    color:var(--paper);
+    padding:8px 14px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    font-family:'Inter',sans-serif;
+    cursor:pointer;
+    transition:all .2s;
+  }
+  .post-btn:hover{ background:rgba(251,249,244,0.1); border-color:var(--marigold); }
+
+  .hero-line{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:26px;
+    line-height:1.25;
+    max-width:420px;
+    margin-bottom:4px;
+  }
+  .hero-line em{
+    font-style:italic;
+    color:var(--marigold);
+  }
+  .hero-sub{
+    font-size:13.5px;
+    color:rgba(251,249,244,0.65);
+    margin-bottom:20px;
+  }
+
+  .search-box{
+    background:var(--paper);
+    border-radius:14px;
+    padding:6px;
+    display:flex;
+    gap:6px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.25);
+  }
+  .search-box input{
+    flex:1;
+    border:none;
+    background:transparent;
+    padding:12px 14px;
+    font-size:15px;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    outline:none;
+    min-width:0;
+  }
+  .search-box input::placeholder{ color:#9C9AA8; }
+  .search-btn{
+    background:var(--navy);
+    color:var(--paper);
+    border:none;
+    border-radius:10px;
+    padding:0 18px;
+    font-weight:700;
+    font-size:14px;
+    cursor:pointer;
+    flex-shrink:0;
+  }
+
+  /* ===== FILTER CHIPS ===== */
+  .filters{
+    display:flex;
+    gap:8px;
+    padding:16px 20px;
+    overflow-x:auto;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    scrollbar-width:none;
+  }
+  .filters::-webkit-scrollbar{ display:none; }
+  .chip{
+    flex-shrink:0;
+    padding:8px 16px;
+    border-radius:20px;
+    border:1.5px solid var(--line);
+    background:var(--white);
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink-soft);
+    cursor:pointer;
+    white-space:nowrap;
+    transition:all .15s;
+  }
+  .chip.active{
+    background:var(--navy);
+    border-color:var(--navy);
+    color:var(--paper);
+  }
+
+  /* ===== STATS STRIP ===== */
+  .stats{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 20px;
+    font-size:12px;
+    color:var(--ink-soft);
+    font-weight:600;
+    letter-spacing:0.3px;
+  }
+  .stats span b{ color:var(--ink); font-family:'Fraunces',serif; font-size:15px; font-weight:700; margin-right:3px;}
+
+  /* ===== JOB LIST ===== */
+  .job-list{
+    padding:4px 20px 100px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    max-width:640px;
+    margin:0 auto;
+  }
+
+  /* Ticket / boarding pass card */
+  .ticket{
+    background:var(--white);
+    border-radius:var(--radius);
+    box-shadow:0 2px 10px rgba(22,26,52,0.06);
+    border:1px solid var(--line);
+    display:flex;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .ticket:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 24px rgba(22,26,52,0.12);
+  }
+  .ticket-main{
+    flex:1;
+    padding:18px 16px 18px 18px;
+    min-width:0;
+  }
+  .ticket-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+    margin-bottom:10px;
+  }
+  .ticket-title{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:17px;
+    line-height:1.3;
+    color:var(--ink);
+  }
+  .ticket-company{
+    font-size:13px;
+    color:var(--ink-soft);
+    font-weight:500;
+    margin-top:2px;
+  }
+  .badge-new{
+    background:var(--green-light);
+    color:var(--green);
+    font-size:10px;
+    font-weight:800;
+    padding:3px 8px;
+    border-radius:6px;
+    letter-spacing:0.5px;
+    flex-shrink:0;
+  }
+  .ticket-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:12px;
+  }
+  .meta-item{
+    font-size:12px;
+    color:var(--ink-soft);
+    display:flex;
+    align-items:center;
+    gap:4px;
+    font-weight:500;
+  }
+  .ticket-tags{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+  }
+  .tag{
+    background:var(--paper);
+    border:1px solid var(--line);
+    font-size:11px;
+    font-weight:600;
+    padding:4px 9px;
+    border-radius:6px;
+    color:var(--ink-soft);
+  }
+  /* Perforated stub - salary side */
+  .ticket-stub{
+    width:92px;
+    flex-shrink:0;
+    background:var(--navy);
+    color:var(--paper);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:10px 6px;
+    position:relative;
+  }
+  .ticket-stub::before{
+    content:"";
+    position:absolute;
+    left:-8px; top:50%;
+    width:16px; height:16px;
+    background:var(--paper);
+    border-radius:50%;
+    transform:translateY(-50%);
+  }
+  .stub-perf{
+    position:absolute;
+    left:0; top:0; bottom:0;
+    border-left:2px dashed rgba(251,249,244,0.25);
+  }
+  .stub-label{
+    font-size:9px;
+    letter-spacing:0.8px;
+    opacity:0.6;
+    font-weight:700;
+    margin-bottom:4px;
+  }
+  .stub-amount{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:15px;
+    line-height:1.15;
+  }
+
+  .empty-state{
+    text-align:center;
+    padding:60px 20px;
+    color:var(--ink-soft);
+  }
+  .empty-state .em-icon{ font-size:40px; margin-bottom:12px; }
+  .empty-state h3{ font-family:'Fraunces',serif; font-size:19px; color:var(--ink); margin-bottom:6px; }
+  .empty-state p{ font-size:13.5px; }
+
+  /* ===== MODALS ===== */
+  .overlay{
+    position:fixed; inset:0;
+    background:rgba(22,26,52,0.55);
+    z-index:100;
+    display:none;
+    align-items:flex-end;
+    justify-content:center;
+  }
+  .overlay.show{ display:flex; }
+  .sheet{
+    background:var(--paper);
+    width:100%;
+    max-width:640px;
+    max-height:88vh;
+    overflow-y:auto;
+    border-radius:20px 20px 0 0;
+    padding:24px 20px 32px;
+    animation:slideUp .25s ease;
+  }
+  @keyframes slideUp{ from{ transform:translateY(30px); opacity:0;} to{ transform:translateY(0); opacity:1;} }
+  .sheet-handle{
+    width:38px; height:4px;
+    background:var(--line);
+    border-radius:4px;
+    margin:0 auto 18px;
+  }
+  .sheet-close{
+    position:absolute;
+    top:20px; right:20px;
+    background:var(--white);
+    border:1px solid var(--line);
+    width:32px; height:32px;
+    border-radius:50%;
+    font-size:16px;
+    cursor:pointer;
+    color:var(--ink-soft);
+  }
+
+  .form-group{ margin-bottom:16px; }
+  .form-group label{
+    display:block;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+    letter-spacing:0.2px;
+  }
+  .form-group input, .form-group select, .form-group textarea{
+    width:100%;
+    border:1.5px solid var(--line);
+    background:var(--white);
+    border-radius:10px;
+    padding:12px 14px;
+    font-size:14.5px;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    outline:none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus{
+    border-color:var(--marigold);
+  }
+  .form-row{ display:flex; gap:10px; }
+  .form-row .form-group{ flex:1; }
+  textarea{ resize:vertical; min-height:80px; }
+
+  .primary-btn{
+    width:100%;
+    background:var(--navy);
+    color:var(--paper);
+    border:none;
+    padding:15px;
+    border-radius:12px;
+    font-size:15px;
+    font-weight:700;
+    font-family:'Inter',sans-serif;
+    cursor:pointer;
+    margin-top:6px;
+  }
+  .primary-btn:hover{ background:var(--navy-2); }
+  .primary-btn.marigold{ background:var(--marigold); color:var(--navy); }
+  .primary-btn.marigold:hover{ background:var(--marigold-dark); }
+
+  .detail-title{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:22px;
+    margin-bottom:4px;
+    padding-right:30px;
+  }
+  .detail-company{ color:var(--ink-soft); font-size:14px; margin-bottom:16px; font-weight:500; }
+  .detail-stats{
+    display:flex;
+    gap:10px;
+    margin-bottom:18px;
+    flex-wrap:wrap;
+  }
+  .detail-stat{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:10px 14px;
+    flex:1;
+    min-width:100px;
+  }
+  .detail-stat .ds-label{ font-size:10.5px; color:var(--ink-soft); font-weight:700; letter-spacing:0.4px; margin-bottom:3px;}
+  .detail-stat .ds-val{ font-family:'Fraunces',serif; font-weight:700; font-size:15px; }
+  .detail-section{ margin-bottom:18px; }
+  .detail-section h4{ font-size:13px; font-weight:700; margin-bottom:8px; color:var(--ink); }
+  .detail-section p{ font-size:14px; line-height:1.6; color:var(--ink-soft); white-space:pre-line; }
+
+  .toast{
+    position:fixed;
+    bottom:24px; left:50%;
+    transform:translateX(-50%) translateY(100px);
+    background:var(--navy);
+    color:var(--paper);
+    padding:14px 22px;
+    border-radius:30px;
+    font-size:14px;
+    font-weight:600;
+    z-index:200;
+    box-shadow:0 8px 24px rgba(0,0,0,0.3);
+    transition:transform .3s ease;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .toast.show{ transform:translateX(-50%) translateY(0); }
+  .toast .dot{ width:8px; height:8px; background:var(--green); border-radius:50%; }
+
+  @media (max-width:380px){
+    .hero-line{ font-size:22px; }
+    .ticket-stub{ width:78px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="logo"><span class="logo-mark">✦</span>Safar Jobs</div>
+    <button class="post-btn" onclick="openPostModal()">+ Job Post Karo</button>
+  </div>
+  <div class="hero-line">Apni agli <em>manzil</em><br>yahin se shuru hoti hai.</div>
+  <div class="hero-sub">India bhar ki naukriyaan — ek jagah</div>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Job, company ya shehar dhoondo..." oninput="renderJobs()">
+    <button class="search-btn" onclick="renderJobs()">Khojo</button>
+  </div>
+</header>
+
+<div class="filters" id="filters"></div>
+
+<div class="stats">
+  <span><b id="totalCount">0</b>jobs milte hain</span>
+  <span id="cityLabel">Sabhi shehar</span>
+</div>
+
+<div class="job-list" id="jobList"></div>
+
+<!-- JOB DETAIL SHEET -->
+<div class="overlay" id="detailOverlay" onclick="closeOnBg(event,'detailOverlay')">
+  <div class="sheet" style="position:relative;">
+    <button class="sheet-close" onclick="closeModal('detailOverlay')">✕</button>
+    <div class="sheet-handle"></div>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<!-- POST JOB SHEET -->
+<div class="overlay" id="postOverlay" onclick="closeOnBg(event,'postOverlay')">
+  <div class="sheet" style="position:relative;">
+    <button class="sheet-close" onclick="closeModal('postOverlay')">✕</button>
+    <div class="sheet-handle"></div>
+    <h3 style="font-family:'Fraunces',serif; font-size:20px; margin-bottom:4px;">Naya Job Post Karo</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:20px;">Free hai — bharo aur list ho jayega turant.</p>
+
+    <div class="form-group">
+      <label>Job Title *</label>
+      <input type="text" id="f_title" placeholder="e.g. Delivery Executive">
+    </div>
+    <div class="form-group">
+      <label>Company Naam *</label>
+      <input type="text" id="f_company" placeholder="e.g. Swift Logistics">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Shehar *</label>
+        <input type="text" id="f_city" placeholder="e.g. Jaipur">
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select id="f_category">
+          <option>Delivery / Driving</option>
+          <option>IT / Software</option>
+          <option>Sales / Marketing</option>
+          <option>Retail / Shop</option>
+          <option>Office / Admin</option>
+          <option>Healthcare</option>
+          <option>Factory / Labour</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Salary (₹/month) *</label>
+        <input type="text" id="f_salary" placeholder="e.g. 15,000 - 20,000">
+      </div>
+      <div class="form-group">
+        <label>Job Type</label>
+        <select id="f_type">
+          <option>Full-time</option>
+          <option>Part-time</option>
+          <option>Contract</option>
+          <option>Internship</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Job Details</label>
+      <textarea id="f_desc" placeholder="Kaam kya karna hoga, kaun apply kare, experience chahiye ya nahi..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>Contact Number ya WhatsApp *</label>
+      <input type="text" id="f_contact" placeholder="e.g. 98765 43210">
+    </div>
+    <button class="primary-btn marigold" onclick="submitJob()">Job Post Karo →</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="dot"></span><span id="toastText">Saved!</span></div>
+
+<script>
+const STORAGE_KEY = 'safar_jobs_v1';
+
+const seedJobs = [
+  {id:1, title:"Delivery Executive", company:"QuickCart Logistics", city:"Delhi", category:"Delivery / Driving", salary:"18,000 - 24,000", type:"Full-time", desc:"Bike honi chahiye, DL zaroori hai. Roz ke 40-50 orders deliver karne hain apne area mein. Fuel allowance company deti hai.", contact:"98765 43210", isNew:true, posted:"2 din pehle"},
+  {id:2, title:"Frontend Developer (React)", company:"Bytewave Technologies", city:"Bengaluru", category:"IT / Software", salary:"6,00,000 - 9,00,000 /yr", type:"Full-time", desc:"React aur JavaScript mein 1-2 saal ka experience chahiye. Remote work available 2 din/week. Freshers bhi apply kar sakte hain agar portfolio strong ho.", contact:"87654 32109", isNew:true, posted:"1 din pehle"},
+  {id:3, title:"Store Sales Associate", company:"Trendz Fashion Retail", city:"Jaipur", category:"Retail / Shop", salary:"14,000 - 17,000", type:"Full-time", desc:"12th pass minimum. Customer se baat karne mein comfortable hona chahiye. Weekend pe kaam zaroori hai.", contact:"99887 76655", isNew:false, posted:"4 din pehle"},
+  {id:4, title:"Data Entry Operator", company:"Nexcorp Solutions", city:"Lucknow", category:"Office / Admin", salary:"12,000 - 15,000", type:"Full-time", desc:"MS Excel ki basic knowledge chahiye. Typing speed 30+ wpm. Work from office, 9-6 shift.", contact:"91234 56780", isNew:false, posted:"5 din pehle"},
+  {id:5, title:"Staff Nurse", company:"CareWell Hospital", city:"Pune", category:"Healthcare", salary:"22,000 - 28,000", type:"Full-time", desc:"GNM/BSc Nursing degree zaroori. 1 saal ka experience preferred lekin freshers bhi try kar sakte hain. Night shift allowance extra.", contact:"90909 80808", isNew:false, posted:"1 hafta pehle"},
+  {id:6, title:"Factory Helper", company:"Shree Ganesh Textiles", city:"Surat", category:"Factory / Labour", salary:"13,000 - 16,000", type:"Full-time", desc:"Machine operate karna sikhaya jayega. 8 ghante shift, PF/ESI available. Koi experience zaroori nahi.", contact:"93333 22111", isNew:true, posted:"1 din pehle"},
+  {id:7, title:"Telecaller", company:"BrightFuture Insurance", city:"Delhi", category:"Sales / Marketing", salary:"15,000 + Incentive", type:"Full-time", desc:"Achi Hindi/English baat cheet zaroori. Target based incentive milta hai, best performers 30k+ kama rahe hain.", contact:"96666 55444", isNew:false, posted:"3 din pehle"},
+  {id:8, title:"Backend Developer (Node.js)", company:"Cloudmint Systems", city:"Hyderabad", category:"IT / Software", salary:"8,00,000 - 12,00,000 /yr", type:"Full-time", desc:"Node.js, MongoDB, REST APIs ka experience chahiye. 2+ saal experience. Hybrid work model.", contact:"92345 67891", isNew:false, posted:"6 din pehle"}
+];
+
+function loadJobs(){
+  const stored = localStorage.getItem(STORAGE_KEY);
+  if(stored){ return JSON.parse(stored); }
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(seedJobs));
+  return seedJobs;
+}
+function saveJobs(jobs){ localStorage.setItem(STORAGE_KEY, JSON.stringify(jobs)); }
+
+let jobs = loadJobs();
+let activeCategory = "All";
+
+const categories = ["All","Delivery / Driving","IT / Software","Sales / Marketing","Retail / Shop","Office / Admin","Healthcare","Factory / Labour"];
+
+function renderFilters(){
+  const el = document.getElementById('filters');
+  el.innerHTML = categories.map(c =>
+    `<div class="chip ${c===activeCategory ? 'active':''}" onclick="setCategory('${c.replace(/'/g,"\\'")}')">${c}</div>`
+  ).join('');
+}
+function setCategory(c){ activeCategory = c; renderFilters(); renderJobs(); }
+
+function renderJobs(){
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  let filtered = jobs.filter(j => {
+    const matchesCat = activeCategory === "All" || j.category === activeCategory;
+    const matchesQ = !q || (j.title+j.company+j.city).toLowerCase().includes(q);
+    return matchesCat && matchesQ;
+  });
+  filtered = filtered.slice().reverse();
+
+  document.getElementById('totalCount').textContent = filtered.length;
+  document.getElementById('cityLabel').textContent = q ? `"${q}" ke liye` : "Sabhi shehar";
+
+  const list = document.getElementById('jobList');
+  if(filtered.length === 0){
+    list.innerHTML = `<div class="empty-state"><div class="em-icon">🔎</div><h3>Koi job nahi mila</h3><p>Kuch aur search karo ya filter badlo</p></div>`;
+    return;
+  }
+  list.innerHTML = filtered.map(j => `
+    <div class="ticket" onclick="openDetail(${j.id})">
+      <div class="ticket-main">
+        <div class="ticket-top">
+          <div>
+            <div class="ticket-title">${escapeHtml(j.title)}</div>
+            <div class="ticket-company">${escapeHtml(j.company)}</div>
+          </div>
+          ${j.isNew ? '<span class="badge-new">NAYA</span>' : ''}
+        </div>
+        <div class="ticket-meta">
+          <span class="meta-item">📍 ${escapeHtml(j.city)}</span>
+          <span class="meta-item">🕐 ${escapeHtml(j.type)}</span>
+        </div>
+        <div class="ticket-tags">
+          <span class="tag">${escapeHtml(j.category)}</span>
+        </div>
+      </div>
+      <div class="ticket-stub">
+        <div class="stub-perf"></div>
+        <div class="stub-label">SALARY/MO</div>
+        <div class="stub-amount">₹${escapeHtml(j.salary.split(' ')[0])}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+function openDetail(id){
+  const j = jobs.find(x => x.id === id);
+  if(!j) return;
+  document.getElementById('detailContent').innerHTML = `
+    <div class="detail-title">${escapeHtml(j.title)}</div>
+    <div class="detail-company">${escapeHtml(j.company)} · ${escapeHtml(j.posted || 'Abhi')}</div>
+    <div class="detail-stats">
+      <div class="detail-stat"><div class="ds-label">SHEHAR</div><div class="ds-val">${escapeHtml(j.city)}</div></div>
+      <div class="detail-stat"><div class="ds-label">TYPE</div><div class="ds-val">${escapeHtml(j.type)}</div></div>
+      <div class="detail-stat"><div class="ds-label">SALARY</div><div class="ds-val">₹${escapeHtml(j.salary)}</div></div>
+    </div>
+    <div class="detail-section">
+      <h4>Job Details</h4>
+      <p>${escapeHtml(j.desc || 'Koi additional detail nahi di gayi.')}</p>
+    </div>
+    <div class="detail-section">
+      <h4>Category</h4>
+      <span class="tag">${escapeHtml(j.category)}</span>
+    </div>
+    <button class="primary-btn" onclick="applyJob('${escapeHtml(j.contact)}','${escapeHtml(j.title)}')">Apply Karo — Call/WhatsApp</button>
+  `;
+  document.getElementById('detailOverlay').classList.add('show');
+}
+
+function applyJob(contact, title){
+  showToast(`Contact number copy ho gaya: ${contact}`);
+  navigator.clipboard?.writeText(contact).catch(()=>{});
+}
+
+function openPostModal(){ document.getElementById('postOverlay').classList.add('show'); }
+function closeModal(id){ document.getElementById(id).classList.remove('show'); }
+function closeOnBg(e, id){ if(e.target.id === id) closeModal(id); }
+
+function submitJob(){
+  const title = document.getElementById('f_title').value.trim();
+  const company = document.getElementById('f_company').value.trim();
+  const city = document.getElementById('f_city').value.trim();
+  const category = document.getElementById('f_category').value;
+  const salary = document.getElementById('f_salary').value.trim();
+  const type = document.getElementById('f_type').value;
+  const desc = document.getElementById('f_desc').value.trim();
+  const contact = document.getElementById('f_contact').value.trim();
+
+  if(!title || !company || !city || !salary || !contact){
+    showToast('⚠ Sabhi zaroori fields bharo (*)');
+    return;
+  }
+
+  const newJob = {
+    id: Date.now(),
+    title, company, city, category, salary, type, desc, contact,
+    isNew: true,
+    posted: "Abhi"
+  };
+  jobs.push(newJob);
+  saveJobs(jobs);
+
+  ['f_title','f_company','f_city','f_salary','f_desc','f_contact'].forEach(id => document.getElementById(id).value = '');
+  closeModal('postOverlay');
+  renderJobs();
+  showToast('✓ Job successfully post ho gaya!');
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  document.getElementById('toastText').textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=> t.classList.remove('show'), 2600);
+}
+
+renderFilters();
+renderJobs();
+</script>
+</body>
+</html>
